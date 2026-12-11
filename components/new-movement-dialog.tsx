@@ -215,9 +215,8 @@ export function NewMovementDialog() {
           <input
             id="amount"
             inputMode="decimal"
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
+            maxLength={100}
             placeholder="0"
             value={useProducts ? String(productsTotal || '') : amount}
             onChange={(e) => setAmount(e.target.value)}
@@ -238,6 +237,7 @@ export function NewMovementDialog() {
           </label>
           <input
             id="title"
+            maxLength={100}
             placeholder={type === 'income' ? 'Ej. Nómina de septiembre' : 'Ej. Súper de la semana'}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
@@ -291,6 +291,7 @@ export function NewMovementDialog() {
               <input
                 autoFocus
                 placeholder="Nombre de la categoría"
+                maxLength={100}
                 value={newCategoryName}
                 onChange={(e) => setNewCategoryName(e.target.value)}
                 className={inputClass}
@@ -298,8 +299,8 @@ export function NewMovementDialog() {
               {type === 'expense' && (
                 <input
                   inputMode="decimal"
-                  type="number"
-                  min="0"
+                  type="text"
+                  maxLength={100}
                   placeholder="Límite mensual (opcional)"
                   value={newCategoryLimit}
                   onChange={(e) => setNewCategoryLimit(e.target.value)}
@@ -389,6 +390,7 @@ export function NewMovementDialog() {
                 <div key={row.id} className="flex items-center gap-2">
                   <input
                     placeholder={`Producto ${index + 1}`}
+                    maxLength={100}
                     value={row.name}
                     onChange={(e) =>
                       setRows((prev) => prev.map((r) => (r.id === row.id ? { ...r, name: e.target.value } : r)))
@@ -397,9 +399,8 @@ export function NewMovementDialog() {
                   />
                   <input
                     inputMode="decimal"
-                    type="number"
-                    min="0"
-                    step="0.01"
+                    type="text"
+                    maxLength={100}
                     placeholder="$"
                     value={row.price}
                     onChange={(e) =>

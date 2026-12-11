@@ -149,7 +149,7 @@ export function GoalFormDialog({ open, onClose, goal }: { open: boolean; onClose
           <input
             id="goal-name"
             autoFocus
-            maxLength={80}
+            maxLength={100}
             placeholder="Ej. Viaje a la playa"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -185,9 +185,9 @@ export function GoalFormDialog({ open, onClose, goal }: { open: boolean; onClose
             </label>
             <input
               id="goal-target"
-              type="number"
+              type="text"
               inputMode="decimal"
-              min="0"
+              maxLength={100}
               placeholder="25000"
               value={target}
               onChange={(e) => setTarget(e.target.value)}
@@ -249,10 +249,9 @@ export function GoalFormDialog({ open, onClose, goal }: { open: boolean; onClose
                   <div className="relative">
                     <input
                       id="goal-percentage"
-                      type="number"
+                      type="text"
                       inputMode="decimal"
-                      min="0"
-                      max="100"
+                      maxLength={100}
                       step="1"
                       value={percentage}
                       onChange={(e) => setPercentage(e.target.value)}
@@ -290,9 +289,9 @@ export function GoalFormDialog({ open, onClose, goal }: { open: boolean; onClose
           </div>
           <input
             id="goal-saved"
-            type="number"
+            type="text"
             inputMode="decimal"
-            min="0"
+            maxLength={100}
             placeholder="0"
             value={saved}
             onChange={(e) => setSaved(e.target.value)}

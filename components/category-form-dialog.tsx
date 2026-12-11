@@ -104,6 +104,7 @@ export function CategoryFormDialog({
           <input
             id="cat-name"
             autoFocus
+            maxLength={100}
             placeholder="Ej. Alimentación"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -118,8 +119,8 @@ export function CategoryFormDialog({
           <input
             id="cat-limit"
             inputMode="decimal"
-            type="number"
-            min="0"
+            type="text"
+            maxLength={100}
             placeholder="Opcional"
             value={limit}
             onChange={(e) => setLimit(e.target.value)}
